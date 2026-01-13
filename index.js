@@ -1,19 +1,23 @@
-import entradaDeDados from 'readline-sync';
+import entradaDoUsuario from 'readline-sync';
 import questoes from './colecao-de-dados.js';
 import selecionaQuestoesAleatorias from './selecionaQuestoesAleatorias.js';
 import exibePergunta from './exibePergunta.js';
+import exibeResultado from './exibeResultado.js';
 
 
 
 const questoesSelecionadas = selecionaQuestoesAleatorias(questoes);
 
-//console.log("----------Quiz de Fatos Históricos----------");
-//console.log("Seja Bem-vindo jogador(a)!");
+console.log("----------Quiz de Fatos Históricos----------");
+console.log("Seja Bem-vindo jogador(a)!");
+console.log('\n')
 
-//const playerName = entradaDeDados.question('Digite seu nome: ');
+
+const playerName = entradaDoUsuario.question('Digite seu nome: ');
+console.log('\n')
 
 const resultadoDasPerguntas = exibePergunta(questoesSelecionadas);
-//const resultadoDoQuiz = exibeResultado(resultadoDasPerguntas);
 
-
-console.log("Quantidade de acertos: " + resultadoDasPerguntas)
+console.log(`Jogador(a): ${playerName}`);
+console.log(`Pontuacao final: ${resultadoDasPerguntas} acertos`);
+const resultadoDoQuiz = exibeResultado(resultadoDasPerguntas);
